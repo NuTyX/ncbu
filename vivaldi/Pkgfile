@@ -3,11 +3,11 @@ url="https://vivaldi.com"
 
 license="Vivaldi Technologies"
 
-packager="tnut <tnut@nutyx.org>"
-contributors="Great-OS, Spiky"
+packager="spiky <spiky@nutyx.org>"
+contributors="Great-OS,Tnut"
 
 name=vivaldi
-version=8.3.4191.44
+version=8.3.4191.47
 
 PKGMK_KEEP_SOURCES="no"
 
