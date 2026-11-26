@@ -5,8 +5,6 @@ drwxr-xr-x	root/root	opt/Signal/
 -rw-r--r--	root/root	opt/Signal/chrome_200_percent.pak
 -rwxr-xr-x	root/root	opt/Signal/chrome_crashpad_handler
 -rw-r--r--	root/root	opt/Signal/icudtl.dat
--rwxr-xr-x	root/root	opt/Signal/libEGL.so
--rwxr-xr-x	root/root	opt/Signal/libGLESv2.so
 -rwxr-xr-x	root/root	opt/Signal/libffmpeg.so
 -rwxr-xr-x	root/root	opt/Signal/libvk_swiftshader.so
 -rwxr-xr-x	root/root	opt/Signal/libvulkan.so.1
