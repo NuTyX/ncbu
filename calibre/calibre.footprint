@@ -26,7 +26,6 @@ drwxr-xr-x	root/root	usr/share/applications/
 -rw-r--r--	root/root	usr/share/applications/calibre-ebook-viewer.desktop
 -rw-r--r--	root/root	usr/share/applications/calibre-gui.desktop
 -rw-r--r--	root/root	usr/share/applications/calibre-lrfviewer.desktop
--rw-r--r--	root/root	usr/share/applications/intent.cache
 drwxr-xr-x	root/root	usr/share/bash-completion/
 drwxr-xr-x	root/root	usr/share/bash-completion/completions/
 -rw-r--r--	root/root	usr/share/bash-completion/completions/calibre
