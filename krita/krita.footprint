@@ -1,7 +1,7 @@
 drwxr-xr-x	root/root	usr/
 drwxr-xr-x	root/root	usr/bin/
-lrwxrwxrwx	root/root	usr/bin/krita -> krita-5.3.4-x86_64.AppImage
--rwxr-xr-x	root/root	usr/bin/krita-5.3.4-x86_64.AppImage
+lrwxrwxrwx	root/root	usr/bin/krita -> krita-6.0.5-x86_64.AppImage
+-rwxr-xr-x	root/root	usr/bin/krita-6.0.5-x86_64.AppImage
 drwxr-xr-x	root/root	usr/share/
 drwxr-xr-x	root/root	usr/share/applications/
 -rw-rw-r--	root/root	usr/share/applications/org.kde.krita.desktop
