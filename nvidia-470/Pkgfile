@@ -1,0 +1,179 @@
+description="Libraries and tools for NVidia drivers 470 series"
+url="https://www.nvidia.com/en-us/drivers/unix/"
+
+packager="tnut <tnut@nutyx.org>"
+contributors="Spiky, Sinyria, SoftExpert"
+
+license="custom"
+
+name=nvidia-470
+version=470.256.02
+release=1
+conflicts=(nvidia)
+
+makedepends=(grep)
+PKGMK_IGNORE_RUNTIMELIBS="yes"
+PKGMK_GROUPS=(man doc)
+
+source=(nvidia-drm-outputclass.conf
+        nvidia-470xx-utils.sysusers
+        nvidia-470xx.rules
+        systemd-homed-override.conf
+        systemd-suspend-override.conf
+        http://fr.download.nvidia.com/XFree86/Linux-x86_64/$version/NVIDIA-Linux-x86_64-$version.run)
+
+prepare() {
+
+  sh NVIDIA-Linux-x86_64-$version.run --extract-only
+  cd NVIDIA-Linux-x86_64-$version
+  bsdtar -xf nvidia-persistenced-init.tar.bz2
+}
+
+build()
+{
+
+    cd NVIDIA-Linux-x86_64-$version
+    # X driver
+    install -Dm755 nvidia_drv.so $PKG/usr/lib/xorg/modules/drivers/nvidia_drv.so
+
+    # firmware
+    install -Dm644 firmware/gsp.bin $PKG/lib/firmware/nvidia/$version/gsp.bin
+
+    # GLX extension module for X
+    install -Dm755 "libglxserver_nvidia.so.$version" $PKG/usr/lib/nvidia/xorg/libglxserver_nvidia.so.$version
+    # Ensure that X finds glx
+    ln -s "libglxserver_nvidia.so.$version" $PKG/usr/lib/nvidia/xorg/libglxserver_nvidia.so.1
+    ln -s "libglxserver_nvidia.so.$version" $PKG/usr/lib/nvidia/xorg/libglxserver_nvidia.so
+
+    install -Dm755 "libGLX_nvidia.so.$version" $PKG/usr/lib/libGLX_nvidia.so.$version
+
+    # OpenGL libraries
+    install -Dm755 "libEGL_nvidia.so.$version" $PKG/usr/lib/libEGL_nvidia.so.$version
+    install -Dm755 "libGLESv1_CM_nvidia.so.$version" $PKG/usr/lib/libGLESv1_CM_nvidia.so.$version
+    install -Dm755 "libGLESv2_nvidia.so.$version" $PKG/usr/lib/libGLESv2_nvidia.so.$version
+    install -Dm644 "10_nvidia.json" $PKG/usr/share/glvnd/egl_vendor.d/10_nvidia.json
+
+    # OpenGL core library
+    install -Dm755 "libnvidia-glcore.so.$version" $PKG/usr/lib/libnvidia-glcore.so.$version
+    install -Dm755 "libnvidia-eglcore.so.$version" $PKG/usr/lib/libnvidia-eglcore.so.$version
+    install -Dm755 "libnvidia-glsi.so.$version" $PKG/usr/lib/libnvidia-glsi.so.$version
+
+    # misc
+    install -Dm755 "libnvidia-ifr.so.$version" $PKG/usr/lib/libnvidia-ifr.so.$version
+    install -Dm755 "libnvidia-fbc.so.$version" $PKG/usr/lib/libnvidia-fbc.so.$version
+    install -Dm755 "libnvidia-encode.so.$version" $PKG/usr/lib/libnvidia-encode.so.$version
+    install -Dm755 "libnvidia-cfg.so.$version" $PKG/usr/lib/libnvidia-cfg.so.$version
+    install -Dm755 "libnvidia-ml.so.$version" $PKG/usr/lib/libnvidia-ml.so.$version
+    install -Dm755 "libnvidia-glvkspirv.so.$version" $PKG/usr/lib/libnvidia-glvkspirv.so.$version
+    install -Dm755 "libnvidia-allocator.so.$version" $PKG/usr/lib/libnvidia-allocator.so.$version
+    install -Dm755 "libnvidia-vulkan-producer.so.$version" $PKG/usr/lib/libnvidia-vulkan-producer.so.$version
+    ln -s libnvidia-vulkan-producer.so.$version $PKG//usr/lib/libnvidia-vulkan-producer.so.1
+    ln -s libnvidia-vulkan-producer.so.$version $PKG//usr/lib/libnvidia-vulkan-producer.so
+
+    # Vulkan ICD
+    install -Dm644 "nvidia_icd.json" $PKG/usr/share/vulkan/icd.d/nvidia_icd.json
+    install -Dm644 "nvidia_layers.json" $PKG/usr/share/vulkan/implicit_layer.d/nvidia_layers.json
+
+    # VDPAU
+    install -Dm755 "libvdpau_nvidia.so.$version" $PKG/usr/lib/vdpau/libvdpau_nvidia.so.$version
+
+    # nvidia-tls library
+    install -Dm755 "libnvidia-tls.so.$version" $PKG/usr/lib/libnvidia-tls.so.$version
+
+    # CUDA
+    install -Dm755 "libcuda.so.$version" $PKG/usr/lib/libcuda.so.$version
+    install -Dm755 "libnvcuvid.so.$version" $PKG/usr/lib/libnvcuvid.so.$version
+
+    # PTX JIT Compiler (Parallel Thread Execution (PTX) is a pseudo-assembly language for CUDA)
+    install -Dm755 "libnvidia-ptxjitcompiler.so.$version" $PKG/usr/lib/libnvidia-ptxjitcompiler.so.$version
+
+    # raytracing
+    install -Dm755 "libnvidia-cbl.so.$version" $PKG/usr/lib/libnvidia-cbl.so.$version
+    install -Dm755 "libnvoptix.so.$version" $PKG/usr/lib/libnvoptix.so.$version
+    install -Dm755 "libnvidia-rtcore.so.$version" $PKG/usr/lib/libnvidia-rtcore.so.$version
+
+    # NGX
+    install -Dm755 nvidia-ngx-updater $PKG/usr/bin/nvidia-ngx-updater
+    install -Dm755 "libnvidia-ngx.so.$version" $PKG/usr/lib/libnvidia-ngx.so.$version
+    install -Dm755 _nvngx.dll $PKG/usr/lib/nvidia/wine/_nvngx.dll
+    install -Dm755 nvngx.dll $PKG/usr/lib/nvidia/wine/nvngx.dll
+
+    # Optical flow
+    install -Dm755 "libnvidia-opticalflow.so.$version" $PKG/usr/lib/libnvidia-opticalflow.so.$version
+
+    # Debug
+    install -Dm755 nvidia-debugdump $PKG/usr/bin/nvidia-debugdump
+
+    # nvidia-xconfig
+    install -Dm755 nvidia-xconfig $PKG/usr/bin/nvidia-xconfig
+    install -Dm644 nvidia-xconfig.1.gz $PKG/usr/share/man/man1/nvidia-xconfig.1.gz
+
+    # nvidia-bug-report
+    install -Dm755 nvidia-bug-report.sh $PKG/usr/bin/nvidia-bug-report.sh
+
+    # nvidia-smi
+    install -Dm755 nvidia-smi $PKG/usr/bin/nvidia-smi
+    install -Dm644 nvidia-smi.1.gz $PKG/usr/share/man/man1/nvidia-smi.1.gz
+
+    # nvidia-cuda-mps
+    install -Dm755 nvidia-cuda-mps-server $PKG/usr/bin/nvidia-cuda-mps-server
+    install -Dm755 nvidia-cuda-mps-control $PKG/usr/bin/nvidia-cuda-mps-control
+    install -Dm644 nvidia-cuda-mps-control.1.gz $PKG/usr/share/man/man1/nvidia-cuda-mps-control.1.gz
+
+    # nvidia-modprobe
+    # This should be removed if nvidia fixed their uvm module!
+    install -Dm4755 nvidia-modprobe $PKG/usr/bin/nvidia-modprobe
+    install -Dm644 nvidia-modprobe.1.gz $PKG/usr/share/man/man1/nvidia-modprobe.1.gz
+
+    # nvidia-persistenced
+    install -Dm755 nvidia-persistenced $PKG/usr/bin/nvidia-persistenced
+    install -Dm644 nvidia-persistenced.1.gz $PKG/usr/share/man/man1/nvidia-persistenced.1.gz
+    install -Dm644 nvidia-persistenced-init/systemd/nvidia-persistenced.service.template $PKG/usr/lib/systemd/system/nvidia-persistenced.service
+    sed -i 's/__USER__/nvidia-persistenced/' $PKG/usr/lib/systemd/system/nvidia-persistenced.service
+
+    # application profiles
+    install -Dm644 "nvidia-application-profiles-$version-rc" $PKG/usr/share/nvidia/nvidia-application-profiles-$version-rc
+    install -Dm644 "nvidia-application-profiles-$version-key-documentation" $PKG/usr/share/nvidia/nvidia-application-profiles-$version-key-documentation
+
+    install -Dm644 LICENSE $PKG/usr/share/licenses/nvidia-utils/LICENSE
+    install -Dm644 README.txt $PKG/usr/share/doc/nvidia/README
+    install -Dm644 NVIDIA_Changelog $PKG/usr/share/doc/nvidia/NVIDIA_Changelog
+    cp -r html $PKG/usr/share/doc/nvidia/
+    ln -s nvidia $PKG/usr/share/doc/nvidia-utils
+
+    # new power management support
+    install -Dm644 systemd/system/nvidia-suspend.service $PKG/usr/lib/systemd/system/nvidia-suspend.service
+    install -Dm644 systemd/system/nvidia-hibernate.service $PKG/usr/lib/systemd/system/nvidia-hibernate.service
+    install -Dm644 systemd/system/nvidia-resume.service $PKG/usr/lib/systemd/system/nvidia-resume.service
+    install -D     systemd/system-sleep/nvidia $PKG/usr/lib/systemd/system-sleep/nvidia
+    install -D     systemd/nvidia-sleep.sh $PKG/usr/bin/nvidia-sleep.sh
+
+
+    # attempt to mitigate system freeze with systemd v256
+    install -Dm644 $SRC/systemd-homed-override.conf $PKG/usr/lib/systemd/system/systemd-homed.service.d/10-nvidia-no-freeze-session.conf
+    install -Dm644 $SRC/systemd-suspend-override.conf $PKG/usr/lib/systemd/system/systemd-suspend.service.d/10-nvidia-no-freeze-session.conf
+    install -Dm644 $SRC/systemd-suspend-override.conf $PKG/usr/lib/systemd/system/systemd-suspend-then-hibernate.service.d/10-nvidia-no-freeze-session.conf
+    install -Dm644 $SRC/systemd-suspend-override.conf $PKG/usr/lib/systemd/system/systemd-hibernate.service.d/10-nvidia-no-freeze-session.conf
+    install -Dm644 $SRC/systemd-suspend-override.conf $PKG/usr/lib/systemd/system/systemd-hybrid-sleep.service.d/10-nvidia-no-freeze-session.conf
+
+    # distro specific files must be installed in /usr/share/X11/xorg.conf.d
+    install -Dm644 "$SRC/nvidia-drm-outputclass.conf" $PKG/usr/share/X11/xorg.conf.d/10-nvidia-drm-outputclass.conf
+
+    install -Dm644 "$SRC/nvidia-470xx-utils.sysusers" $PKG/usr/lib/sysusers.d/$name.conf
+
+    install -Dm644 "$SRC/nvidia-470xx.rules" $PKG/usr/lib/udev/rules.d/60-nvidia.rules
+
+    echo "blacklist nouveau" | install -Dm644 /dev/stdin $PKG/usr/lib/modprobe.d/$name.conf
+    echo "nvidia-uvm" | install -Dm644 /dev/stdin $PKG/usr/lib/modules-load.d/$name.conf
+
+
+
+  # create soname links
+  find $PKG -type f -name '*.so*' ! -path '*xorg/*' -print0 | while read -d $'\0' _lib
+  do
+    _soname=$(dirname "${_lib}")/$(readelf -d "${_lib}" | grep -Eo 'soname.*: \[[^]]*'|sed "s/soname: \[//" || true)
+    _base=$(echo ${_soname} | sed -r 's/(.*)\.so.*/\1.so/')
+    [[ -e "${_soname}" ]] || ln -s $(basename "${_lib}") "${_soname}"
+    [[ -e "${_base}" ]] || ln -s $(basename "${_soname}") "${_base}"
+  done
+}
