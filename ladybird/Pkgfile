@@ -1,0 +1,33 @@
+description="Truly independent Web Browser"
+url="https://ladybird.org"
+
+license="BSD-2-Clause"
+
+packager="tnut <tnut@nutyx.org>"
+contributors="Spiky"
+
+name=ladybird
+version=2026.48.2
+
+source=(https://download.ladybird.org/linux/$version/$name-$version-Linux-x86_64.AppImage)
+
+build() {
+chmod +x $name-$version-Linux-x86_64.AppImage
+
+./$name-$version-Linux-x86_64.AppImage --appimage-extract
+
+mkdir -p $PKG/usr/{share/{mime,applications},bin}
+
+cp -a squashfs-root/usr/share/icons \
+ $PKG/usr/share
+
+cp $name-$version-Linux-x86_64.AppImage \
+ $PKG/usr/bin
+
+ln -sv $name-$version-Linux-x86_64.AppImage \
+ $PKG/usr/bin/Ladybird
+
+sed 's@Ladybird %U@Ladybird -C /etc/ssl/cacert.pem %U@g' \
+squashfs-root/org.ladybird.Ladybird.desktop \
+  > $PKG/usr/share/applications/org.ladybird.Ladybird.desktop
+}
