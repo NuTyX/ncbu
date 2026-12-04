@@ -7,7 +7,7 @@ packager="tnut <tnut@nutyx.org>"
 maintainer="Great-OS Team, Spiky"
 
 name=chrome
-version=157.0.8103.50
+version=158.0.8127.107
 
 
 run=(alsa-lib gtk3 cups xorg-libxscrnsaver xorg-libxtst nss)
