@@ -9,7 +9,7 @@ version=158.0.8127.88
 
 run=(nss alsa-lib gtk3 freetype cairo gnome-keyring
      xorg-libxdamage xorg-libxcomposite desktop-file-utils
-     hicolor-icon-theme xorg-libxcomposite dav1d
+     hicolor-icon-theme xorg-libxcomposite dav1d simdutf
      )
 
 source=(https://github.com/ungoogled-software/ungoogled-chromium-archlinux/releases/download/$version-$release/ungoogled-chromium-$version-$release-x86_64.pkg.tar.zst)
