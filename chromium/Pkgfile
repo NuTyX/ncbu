@@ -5,7 +5,7 @@ packager="tnut <tnut@nutyx.org>"
 contributors="Spiky"
 
 name=chromium
-version=156.0.8078.79
+version=158.0.8127.88
 
 run=(nss alsa-lib gtk3 freetype cairo gnome-keyring
      xorg-libxdamage xorg-libxcomposite desktop-file-utils
@@ -13,6 +13,7 @@ run=(nss alsa-lib gtk3 freetype cairo gnome-keyring
      )
 
 source=(https://github.com/ungoogled-software/ungoogled-chromium-archlinux/releases/download/$version-$release/ungoogled-chromium-$version-$release-x86_64.pkg.tar.zst)
+PKGMK_KEEP_SOURCES="no"
 
 build() {
  cp -a usr/ $PKG/
