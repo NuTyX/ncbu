@@ -10,7 +10,7 @@ run=(libglvnd)
 conflicts=(nvidia-580)
 
 name=nvidia
-version=620.70.06
+version=620.85.02
 
 PKGMK_IGNORE_RUNTIMELIBS="yes"
 PKGMK_GROUPS=(man doc)
