@@ -8,8 +8,8 @@ license="custom"
 
 name=nvidia-470
 version=470.256.02
-release=1
-conflicts=(nvidia)
+release=2
+conflicts=(nvidia nvidia-580)
 
 makedepends=(grep)
 PKGMK_IGNORE_RUNTIMELIBS="yes"
