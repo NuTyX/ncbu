@@ -2,14 +2,14 @@ description="Libraries and tools for NVidia drivers 580 series"
 url="https://www.nvidia.com/en-us/drivers/unix/"
 
 packager="tnut <tnut@nutyx.org>"
-contributors="Spiky"
+contributors="Spiky, Ventureo, Peter Jung"
 
 license="custom"
 
 name=nvidia-580
 version=580.196.07
-release=1
-conflicts=(nvidia)
+release=2
+conflicts=(nvidia nvidia-470)
 
 makedepends=(grep)
 PKGMK_IGNORE_RUNTIMELIBS="yes"
@@ -186,7 +186,7 @@ build()
     # distro specific files must be installed in /usr/share/X11/xorg.conf.d
     install -Dm644 "$SRC/nvidia-drm-outputclass.conf" $PKG/usr/share/X11/xorg.conf.d/10-nvidia-drm-outputclass.conf
 
-    install -Dm644 "$SRC/nvidia-utils.sysusers" $PKG/usr/lib/sysusers.d/$pkgname.conf
+    install -Dm644 "$SRC/nvidia-utils.sysusers" $PKG/usr/lib/sysusers.d/$name.conf
 
     install -Dm644 "$SRC/nvidia.rules" $PKG/usr/lib/udev/rules.d/60-nvidia.rules
 

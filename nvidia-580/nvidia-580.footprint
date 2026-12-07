@@ -141,7 +141,7 @@ drwxr-xr-x	root/root	usr/lib/systemd/user/
 drwxr-xr-x	root/root	usr/lib/systemd/user/plasma-kwin_wayland.service.d/
 -rw-r--r--	root/root	usr/lib/systemd/user/plasma-kwin_wayland.service.d/kwin-580xx-override.conf
 drwxr-xr-x	root/root	usr/lib/sysusers.d/
--rw-r--r--	root/root	usr/lib/sysusers.d/.conf
+-rw-r--r--	root/root	usr/lib/sysusers.d/nvidia-580.conf
 drwxr-xr-x	root/root	usr/lib/udev/
 drwxr-xr-x	root/root	usr/lib/udev/rules.d/
 -rw-r--r--	root/root	usr/lib/udev/rules.d/60-nvidia.rules
