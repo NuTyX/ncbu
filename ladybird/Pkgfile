@@ -7,8 +7,7 @@ packager="tnut <tnut@nutyx.org>"
 contributors="Spiky"
 
 name=ladybird
-version=2026.50.0
-release=1
+version=2026.50.1
 
 source=(https://download.ladybird.org/linux/$version/$name-$version-Linux-x86_64.AppImage)
 
