@@ -7,11 +7,11 @@ packager="tnut <tnut@nutyx.org>"
 contributors="Great-OS,Spiky"
 
 name=vivaldi
-version=8.3.4191.52
+version=8.3.4191.57
 
 PKGMK_KEEP_SOURCES="no"
 
-run=(gtk3 nss xorg-libxtst xorg-libx11 freetype freefont-ttf desktop-file-utils
+run=(gtk3 nss xorg-libxtst xorg-libx11 freetype desktop-file-utils
      shared-mime-info alsa-lib hicolor-icon-theme)
 
 
