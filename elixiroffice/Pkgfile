@@ -7,7 +7,7 @@ packager="tnut <tnut@nutyx.org>"
 contributors="Spiky"
 
 name=elixiroffice
-version=0.9.8
+version=0.9.9
 
 run=(gtk-update-icon-cache hicolor-icon-theme desktop-file-utils shared-mime-info)
 
