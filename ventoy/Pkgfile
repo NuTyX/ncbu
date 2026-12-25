@@ -3,11 +3,12 @@ url='http://www.ventoy.net'
 
 license="GPL-3.0-or-later"
 
-package="tnut <tnut@nutyx.org"
-contributors="Fanch, Spiky"
+packager="tnut <tnut@nutyx.org>"
+contributors="Fanch,Spiky"
 
 name=ventoy
 version=1.1.19
+release=2
 
 run=(gtk-update-icon-cache hicolor-icon-theme desktop-file-utils)
 
