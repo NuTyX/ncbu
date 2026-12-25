@@ -1,0 +1,3 @@
+#!/bin/sh
+cd /opt/ventoy
+exec ./VentoyGUI.x86_64

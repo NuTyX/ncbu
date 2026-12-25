@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Ventoy
+Comment=Create a bootable USB drive
+Comment[fr]=Créer une clé USB amorçable
+Comment[de]=Erstellen Sie einen bootfähigen USB-Stick
+Exec=ventoy-gui
+Icon=VentoyLogo
+Terminal=false
+Type=Application
+Categories=Utility;
