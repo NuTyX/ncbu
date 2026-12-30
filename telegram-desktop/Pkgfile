@@ -7,7 +7,7 @@ packager="tnut <tnut@nutyx.org>"
 contributors="Spiky"
 
 name=telegram-desktop
-version=7.5.4
+version=7.6.0
 
 makedepends=(git)
 
